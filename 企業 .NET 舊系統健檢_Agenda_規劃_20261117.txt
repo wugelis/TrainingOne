@@ -1,0 +1,12 @@
+企業 .NET / Legacy System 健檢 + AI 輔助開發評估
+
+目的：
+．了解各式 AI 工具的異同 (GitHub Copilot/Claude Code/Google Antigravity..)
+・解決 AI 如何切入現有系統的痛點
+	- 將你的 CR (Change Requirement) 交給 AI
+	- 要信任 AI 的產出須具備哪些條件？
+．商業流程 ≠ prompts
+	- 如何建立 AI 看得懂的 Spec
+	- 從 SDD(Spec Driven Development) 談對現有軟體開發的衝擊與改變
+
+成效：
