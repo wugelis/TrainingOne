@@ -76,15 +76,19 @@ Pages 的「Deploy from a branch」只能選根目錄 `/` 或 `/docs`，無法�
 
 > 外部連結（例如 Discord 邀請連結）刻意**不檢查**，避免外部網站暫時性錯誤造成誤判。
 
-### 3.4 Job 2：`deploy`（部署）
+### 3.4 Job 2：`prepare`（準備部署內容）
 - 執行條件：非 Pull Request，且分支為 `main`。
 - 依賴：`needs: validate`（檢查通過才會執行）。
-- 只有這個 Job 取得 `pages: write` 與 `id-token: write` 權限。
+- 權限：`contents: read` 與 `pages: read`（讀取 Pages 設定）。
 - 步驟：
   1. `actions/checkout@v4`：取得程式碼
   2. `actions/configure-pages@v5`：設定 Pages 環境
   3. `actions/upload-pages-artifact@v3`：將 `src/` 打包上傳
-  4. `actions/deploy-pages@v4`：發佈，並輸出網站網址
+
+### 3.5 Job 3：`deploy`（部署）
+- 依賴：`needs: prepare`（上傳完成才會執行）；將上傳與部署分開可減少產物尚未可見時查詢失敗的機會。
+- 只有這個 Job 取得 `pages: write` 與 `id-token: write` 權限。
+- `actions/deploy-pages@v4`：發佈，並輸出網站網址。
 
 ---
 
@@ -99,7 +103,7 @@ Repo → Settings → Pages → Build and deployment → Source 選 **GitHub Act
 gh api -X POST repos/wugelis/TrainingOne/pages -f build_type=workflow
 ```
 
-> 若尚未啟用就推送，`deploy` 會在 `actions/configure-pages` 這一步失敗，這是正常現象。啟用後重新執行即可。
+> 若尚未啟用就推送，`prepare` 會在 `actions/configure-pages` 這一步失敗，這是正常現象。啟用後重新執行即可。
 
 ### 4.2 重新執行失敗的部署
 ```bash
