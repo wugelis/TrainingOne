@@ -16,7 +16,7 @@ on:
   # 可在 Actions 頁面手動執行
   workflow_dispatch:
 
-# 預設最小權限；部署所需權限只開給 deploy job
+# 預設最小權限；Pages 權限只開給需要的 job
 permissions:
   contents: read
 
@@ -50,19 +50,15 @@ jobs:
           args: --offline --no-progress "src/**/*.html"
           fail: true
 
-  deploy:
-    name: 部署到 GitHub Pages
-    # PR 不部署，只有 main 的 push 或手動執行才部署
+  prepare:
+    name: 準備 GitHub Pages 內容
+    # PR 不上傳，只有 main 的 push 或手動執行才準備部署
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
     steps:
       - uses: actions/checkout@v4
 
@@ -73,6 +69,17 @@ jobs:
         with:
           path: src
 
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: 部署
         id: deployment
         uses: actions/deploy-pages@v4
