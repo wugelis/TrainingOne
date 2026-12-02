@@ -1,0 +1,15 @@
+/* LegacySystem 課程頁：淺綠色主題（覆寫 style.css），配色與 PPTX、宣傳圖一致 */
+:root{
+  --dk:#0B3A57; --dk2:#1F5566; --mint:#D1F8F2; --g:#0E8C8C; --or:#E8761B; --pale:#0F5C66; --wh:#fff;
+}
+html,body{background:#5FAFA5}
+.stage{background:#9FE5DA}
+/* 宣傳圖取樣的漸層：左上淺、右下深 */
+.slide.dark,.slide.light{background:linear-gradient(120deg,#D1F8F2 0%,#BEF3EA 35%,#9FE5DA 70%,#7BD4C7 100%);color:var(--dk)}
+.c1{background:#E6FBF7}
+.c2{background:#E6FBF7}
+.tag{color:#9A4300}
+.format{background:var(--wh);color:var(--dk);box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.contacts strong,.contacts a{color:var(--dk)}
+.qr img{box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.dots button.on{background:#7ADBB0}
