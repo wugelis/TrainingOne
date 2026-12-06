@@ -52,7 +52,7 @@ Pages 的「Deploy from a branch」只能選根目錄 `/` 或 `/docs`，無法�
     ├── legacy.css
     ├── style.css / script.js     # 簡報頁共用樣式與翻頁腳本
     └── assets/
-        ├── photo.png             # 講師圓形照片
+        ├── photo.jpg             # 講師圓形照片
         ├── qr.png                # Discord QR Code
         └── qr-legacy.png         # Legacy 簡報用 QR Code
 ```
@@ -75,7 +75,7 @@ Pages 的「Deploy from a branch」只能選根目錄 `/` 或 `/docs`，無法�
 ### 3.3 Job 1：`validate`（檢查）
 | 步驟 | 作用 | 失敗時 |
 |---|---|---|
-| 檢查必要檔案 | 確認 `index.html`、`style.css`、`script.js`、`assets/photo.png`、`assets/qr.png` 都存在 | 失敗，擋住部署 |
+| 檢查必要檔案 | 確認 `index.html`、`style.css`、`script.js`、`assets/photo.jpg`、`assets/qr.png` 都存在 | 失敗，擋住部署 |
 | 提醒尚未填寫的占位文字 | 在 `src/index.html` 搜尋 `[例：`、`[請填入`、`[實體 / 線上` 等字樣 | 僅顯示警告，不擋部署 |
 | 檢查本機連結 | 使用 `lychee --offline` 檢查 `src/**/*.html` 所有頁面的相對連結與圖片路徑 | 失敗，擋住部署 |
 
@@ -175,7 +175,7 @@ git push
 | 現象 | 原因 | 解法 |
 |---|---|---|
 | `deploy` 在 `configure-pages` 失敗 | Pages 尚未啟用 | 依 4.1 啟用 Pages，再重新執行 |
-| `validate` 失敗：找不到必要檔案 | `src/` 內檔案被刪除或改名（檢查清單：`index.html`、`style.css`、`script.js`、`assets/photo.png`、`assets/qr.png`） | 補回檔案，或更新 workflow 中的檔案清單 |
+| `validate` 失敗：找不到必要檔案 | `src/` 內檔案被刪除或改名（檢查清單：`index.html`、`style.css`、`script.js`、`assets/photo.jpg`、`assets/qr.png`） | 補回檔案，或更新 workflow 中的檔案清單 |
 | `validate` 失敗：lychee 回報連結錯誤 | HTML 內有壞掉的圖片或相對連結 | 依訊息修正路徑 |
 | `git push` 回 `HTTP 400`、`unexpected disconnect` | 推送資料超過 git 預設緩衝區（1 MB）或憑證問題 | 執行 `git config --global http.postBuffer 524288000`；必要時以 `gh` 提供憑證：`git -c credential.helper='!gh auth git-credential' push` |
 | 網站顯示舊內容 | 瀏覽器快取或部署尚未完成 | 確認 Actions 已成功，並強制重新整理（`Cmd+Shift+R`） |
