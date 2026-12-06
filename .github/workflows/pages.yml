@@ -34,7 +34,7 @@ jobs:
 
       - name: 檢查必要檔案
         run: |
-          for f in src/index.html src/style.css src/script.js src/assets/photo.png src/assets/qr.png; do
+          for f in src/index.html src/style.css src/script.js src/assets/photo.jpg src/assets/qr.png; do
             test -f "$f" || { echo "::error file=$f::找不到必要檔案 $f"; exit 1; }
           done
 
