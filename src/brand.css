@@ -124,6 +124,12 @@ section.dark .card p,section.dark .card li{color:#d6efe3}
 .qr figcaption{margin-top:14px;font-size:16px;color:var(--pale)}
 .contact-note{margin-top:36px;background:var(--dk2);border-radius:14px;padding:18px 24px;font-size:17px;color:#d6efe3}
 .contact-note b{color:var(--or)}
+.selfcheck{margin-top:24px;background:var(--wh);border:2px solid var(--g);border-radius:24px;padding:36px 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.selfcheck h3{font-size:clamp(22px,2.6vw,28px);color:var(--dk);line-height:1.4;margin-bottom:8px}
+.selfcheck p{color:var(--muted);font-size:17px}
+.selfcheck-links{display:flex;flex-direction:column;gap:12px}
+.selfcheck-links .btn{justify-content:center}
+.btn.outline{border-color:var(--dk2);color:var(--dk2);background:transparent}
 .footer{background:#06241b;color:var(--pale);text-align:center;font-size:14px;padding:26px 24px}
 
 /* 捲動出現（可無障礙關閉；無 JS 時直接顯示） */
@@ -132,12 +138,18 @@ section.dark .card p,section.dark .card li{color:#d6efe3}
 .js .reveal.right{transform:translateX(40px)}
 .js .reveal.in{opacity:1;transform:none}
 
+@media (max-width:1180px) and (min-width:901px){
+  .menu{gap:2px}
+  .menu a{padding:8px 8px;font-size:15px}
+  .logo{font-size:18px}
+}
 @media (max-width:900px){
   section{padding:68px 0}
   .menu{position:fixed;top:var(--hdr);left:0;right:0;background:var(--dk);flex-direction:column;padding:12px 24px 20px;display:none;gap:2px}
   .menu.open{display:flex}
   .burger{display:block}
-  .hero .grid,.about,.cols,.contact,.case{grid-template-columns:1fr}
+  .hero .grid,.about,.cols,.contact,.case,.selfcheck{grid-template-columns:1fr}
+  .selfcheck{padding:28px 24px}
   .hero .portrait{order:-1}
   .hero .portrait img{width:min(220px,55vw)}
   .hero .c1{width:420px;height:420px;right:-160px;top:20%}

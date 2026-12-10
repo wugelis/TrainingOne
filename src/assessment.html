@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費線上自評｜Gelis 程式設計訓練營</title>
+<meta name="description" content="20 題・10 分鐘：Legacy .NET 系統 AI 健檢自評、企業導入 Claude Code / GitHub Copilot 避坑檢核。作答完立即看到分數與優先改善建議。">
+<meta property="og:title" content="免費線上自評：你的團隊準備好導入 AI 了嗎？">
+<meta property="og:description" content="20 題・10 分鐘，立即看到分數與優先改善建議｜Legacy .NET 系統 AI 健檢、Claude Code / Copilot 導入避坑檢核">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wugelis.github.io/TrainingOne/assessment.html">
+<meta property="og:image" content="https://wugelis.github.io/TrainingOne/assets/og-cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="assessment.css">
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>Gelis 程式設計訓練營</a>
+    <button class="burger" id="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html#about">關於我</a></li>
+      <li><a href="index.html#services">服務項目</a></li>
+      <li><a href="index.html#courses">課程</a></li>
+      <li><a href="index.html#cases">實際案例</a></li>
+      <li><a class="on" href="assessment.html">免費自評</a></li>
+      <li><a class="cta" href="index.html#contact">預約諮詢</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="as-hero" aria-label="免費線上自評">
+    <div class="deco"></div>
+    <div class="wrap">
+      <span class="eyebrow">FREE SELF-ASSESSMENT</span>
+      <h1>你的團隊準備好導入 AI 了嗎？</h1>
+      <p>20 題・約 10 分鐘。作答完立即看到分數、各面向的強弱，以及最需要優先處理的地方。不需要留下任何資料。</p>
+      <div class="as-tabs" role="tablist" aria-label="選擇自評表">
+        <button class="as-tab" type="button" role="tab" data-key="legacy" aria-selected="true">Legacy .NET 系統 AI 健檢</button>
+        <button class="as-tab" type="button" role="tab" data-key="ai" aria-selected="false">Claude Code / Copilot 導入避坑</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:56px">
+    <div class="wrap">
+      <div class="as-intro">
+        <div>
+          <h2 id="as-title"></h2>
+          <p id="as-intro"></p>
+        </div>
+        <div class="as-how">
+          <b>怎麼作答</b>
+          <ol>
+            <li>由熟悉系統的技術主管或資深工程師填寫。</li>
+            <li>依公司「目前實際狀況」選擇：是、部分做到、否（不確定也選否）。</li>
+            <li>作答會自動暫存在您的瀏覽器，不會傳到任何地方。</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="as-progress">
+        <div class="row"><span id="as-count"></span><span>每題：是 2 分・部分 1 分・否 0 分</span></div>
+        <div class="as-bar" id="as-bar" role="progressbar" aria-label="作答進度" aria-valuemin="0"><i id="as-fill"></i></div>
+      </div>
+
+      <form id="as-form" onsubmit="return false"></form>
+
+      <div class="as-actions">
+        <button class="btn primary" id="as-submit" type="button">看我的結果</button>
+        <button class="btn outline" id="as-reset" type="button">清除重填</button>
+      </div>
+
+      <div class="as-result" id="as-result" aria-live="polite">
+        <div class="as-res-top">
+          <div class="as-ring" id="as-ring"><div><b id="as-score">0</b><small id="as-max"></small></div></div>
+          <div>
+            <span class="as-band" id="as-band"></span>
+            <h3 id="as-head"></h3>
+            <ul id="as-advice"></ul>
+          </div>
+        </div>
+        <div class="as-bars" id="as-bars"></div>
+        <div class="as-focus">
+          <h4 id="as-focus-name"></h4>
+          <p id="as-focus-tip"></p>
+        </div>
+        <div class="as-cta">
+          <a class="btn primary" id="as-mail" href="#">Email 結果給 Gelis，取得建議</a>
+          <button class="btn ghost" id="as-copy" type="button">複製結果，用 LINE 傳給我</button>
+          <p class="note">分數只是起點，重要的是知道「先改哪裡」。把結果傳給我，我會依貴公司的狀況回覆初步建議。LINE ID：geliswu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="as-toast" id="as-toast" role="status"></div>
+<footer class="footer">© <span id="yr">2026</span> Gelis 程式設計訓練營・吳俊毅 (Gelis)</footer>
+
+<script src="brand.js"></script>
+<script src="assessment.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
