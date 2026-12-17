@@ -1,0 +1,5 @@
+Google Excel Exec App Script URL:
+https://script.google.com/macros/s/AKfycbyPCr2IZ8MJ_-p8qP8_uyel08_OkeSUaf0Kal-XuQzEoE4RlnyZlllM71UE_RhPrQGhzdqN/exec
+
+部署作業 ID:
+AKfycbyPCr2IZ8MJ_-p8qP8_uyel08_OkeSUaf0Kal-XuQzEoE4RlnyZlllM71UE_RhPrQGhzdqN
