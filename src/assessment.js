@@ -3,6 +3,8 @@
 
   var EMAIL = 'wergelis@msn.com';
   var LINE_ID = 'geliswu';
+  // 匿名統計：貼上 Apps Script 網頁應用程式網址（留空則不送出）
+  var STATS_URL = 'https://script.google.com/macros/s/AKfycbzG3xvb8xHTKkDyFAKzS5zZaiXvQj05meqzxQth3o4ZjPVZkfS5QmTLAWPsOVYWh6QeIT2p/exec';
 
   var DATA = {
     legacy: {
@@ -210,6 +212,8 @@
     $('as-focus-name').textContent = '優先處理：' + weakest.name;
     $('as-focus-tip').textContent = weakest.tip;
 
+    report(sum, band.label, sc);
+
     result.classList.add('show');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () {
@@ -223,6 +227,26 @@
     $('as-mail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('【自評結果】' + d.title) +
       '&body=' + encodeURIComponent('Gelis 您好，\n\n以下是我們的自評結果，想請您給一些建議：\n\n' + summary +
         '\n\n公司名稱：\n聯絡人／職稱：\n目前最想解決的問題：\n');
+  }
+
+  // 匿名送出結果（只含分數與答案）；同一份答案只送一次
+  function report(sum, label, sc) {
+    if (!STATS_URL) return;
+    var list = [];
+    for (var i = 0; i < total(); i++) list.push(answers['q' + i]);
+    var sig = key + ':' + list.join('');
+    try {
+      if (localStorage.getItem('as-sent') === sig) return;
+      localStorage.setItem('as-sent', sig);
+    } catch (e) {}
+    try {
+      fetch(STATS_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ form: key, total: sum, band: label,
+          sections: sc.map(function (s) { return s.got; }), answers: list })
+      });
+    } catch (e) {}
   }
 
   function animate(fn) {

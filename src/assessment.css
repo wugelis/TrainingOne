@@ -50,6 +50,7 @@
 .as-opts input[value="0"]:checked + span{background:#c0533f}
 .as-opts input:focus-visible + span{outline:3px solid var(--or);outline-offset:-3px}
 
+.as-note{text-align:center;font-size:13px;opacity:.7;margin:8px 0 0}
 .as-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:36px 0 8px}
 
 /* 結果 */
